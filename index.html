@@ -819,18 +819,21 @@ function createWagonEl(w){
     // Reuse the four existing side-door IDs: upper and lower door on each side.
     const leftDoors=createDoors(w.number,'L');
     const rightDoors=createDoors(w.number,'R');
+    // Capture both existing doors before moving nodes; the children collection is live.
+    const leftDoorTop=leftDoors.children[0],leftDoorBottom=leftDoors.children[1];
+    const rightDoorTop=rightDoors.children[0],rightDoorBottom=rightDoors.children[1];
 
     const upperVestibuleLayout=document.createElement('div');upperVestibuleLayout.className='vestibule-layout';
     const upperVestibule=document.createElement('div');upperVestibule.className='vestibule';upperVestibule.textContent='ТАМБУР';
-    upperVestibuleLayout.appendChild(leftDoors.children[0]);
+    upperVestibuleLayout.appendChild(leftDoorTop);
     upperVestibuleLayout.appendChild(upperVestibule);
-    upperVestibuleLayout.appendChild(rightDoors.children[0]);
+    upperVestibuleLayout.appendChild(rightDoorTop);
 
     const lowerVestibuleLayout=document.createElement('div');lowerVestibuleLayout.className='vestibule-layout';
     const lowerVestibule=document.createElement('div');lowerVestibule.className='vestibule';lowerVestibule.textContent='ТАМБУР';
-    lowerVestibuleLayout.appendChild(leftDoors.children[1]);
+    lowerVestibuleLayout.appendChild(leftDoorBottom);
     lowerVestibuleLayout.appendChild(lowerVestibule);
-    lowerVestibuleLayout.appendChild(rightDoors.children[1]);
+    lowerVestibuleLayout.appendChild(rightDoorBottom);
 
     if(extinguisherRows[0])vestibuleStack.appendChild(createRowEl(extinguisherRows[0],w.number));
     vestibuleStack.appendChild(upperVestibuleLayout);
