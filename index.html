@@ -81,7 +81,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 .door.faulty::before{content:'!';position:absolute;top:-12px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;font-weight:900;background:#c62828;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.5);z-index:5}
 .main-cabin{width:210px;min-height:340px;background:linear-gradient(180deg,#7a7d82 0%,#a5a8ad 6%,#d5d7db 10%,#eceef1 45%,#d5d7db 85%,#a5a8ad 94%,#7a7d82 100%);border:2px solid #444;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 0;position:relative;z-index:2;flex:0 0 auto;box-shadow:inset 0 4px 8px rgba(255,255,255,.6),inset 0 -8px 12px rgba(0,0,0,.2),0 10px 20px rgba(0,0,0,.6),0 20px 40px rgba(0,0,0,.3)}
  .vestibule-stack{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:3;flex:0 0 auto;padding:2px 0 6px}
- .vestibule{width:82%;min-height:54px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid #4b5057;border-radius:8px;background:linear-gradient(180deg,#f8f8f8 0%,#c9cdd2 45%,#9da3aa 100%);color:#252a30;font-size:13px;font-weight:900;letter-spacing:1.5px;text-shadow:0 1px 0 #fff;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.2),0 3px 7px rgba(0,0,0,.35)}
+ .vestibule-layout{width:100%;display:flex;align-items:center;justify-content:center;gap:5px;position:relative;z-index:3}.vestibule{flex:1;min-width:0;min-height:58px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid #4b5057;border-radius:8px;background:linear-gradient(180deg,#f8f8f8 0%,#c9cdd2 45%,#9da3aa 100%);color:#252a30;font-size:13px;font-weight:900;letter-spacing:1.5px;text-shadow:0 1px 0 #fff;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.2),0 3px 7px rgba(0,0,0,.35)}.vestibule-door{width:20px;height:58px;flex:0 0 20px;cursor:pointer}
 .section.front .main-cabin{border-top-left-radius:0;border-top-right-radius:0}
 .section.back .main-cabin{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .section.front .main-cabin::before,.section.back .main-cabin::before{display:none}
@@ -577,7 +577,7 @@ const LS_AUTOSAVE='trainAutosave',LS_SAVES='busSaves',LS_TRAIN='trainSettings',L
 
 const doorNearestSeat={'5-L1':'1Л','5-L2':'2Л','5-R1':'1П','5-R2':'2П','4-L1':'1Л','4-L2':'2Л','4-R1':'1П','4-R2':'2П','3-L1':'2П','3-L2':'1П','3-R1':'2Л','3-R2':'1Л','2-L1':'2П','2-L2':'1П','2-R1':'2Л','2-R2':'1Л','1-L1':'2П','1-L2':'1П','1-R1':'2Л','1-R2':'1Л'};
 function getDoorNearestSeat(id){return doorNearestSeat[id]||'?'}
-function getDoorPosition(id){const p=id.split('-');return 'Вагон '+p[0]+', '+(p[1]==='L'?'левая':'правая')+' сторона, '+(p[2]==='1'?'верхняя':'нижняя')+' (у места '+getDoorNearestSeat(id)+')'}
+function getDoorPosition(id){const p=id.split('-');if(p[2]==='V')return 'Вагон '+p[0]+', дверь у тамбура ('+(p[1]==='L'?'слева':'справа')+')';return 'Вагон '+p[0]+', '+(p[1]==='L'?'левая':'правая')+' сторона, '+(p[2]==='1'?'верхняя':'нижняя')+' (у места '+getDoorNearestSeat(id)+')'}
 
 let trainType='ЭС1П',trainNumber='';
 function setTrainType(type){trainType=type;document.querySelectorAll('.type-btn').forEach(b=>b.classList.toggle('active',b.dataset.type===type));saveTrainSettings();autoSave()}
@@ -814,13 +814,19 @@ function createWagonEl(w){
     group.appendChild(createDoors(w.number,'L'));
 
     const cabin=document.createElement('div');cabin.className='main-cabin';
-    // Fixed vestibule between the two side-door groups, with an extinguisher directly above it.
+    // Existing extinguishers are grouped above the vestibule; none are created here.
     const vestibuleStack=document.createElement('div');vestibuleStack.className='vestibule-stack';
-    vestibuleStack.appendChild(createRowEl({t:'ext',id:'ext-vestibule-'+w.number,pos:'над тамбуром'},w.number));
+    (w.rows||[]).filter(row=>row.t==='ext').forEach(row=>vestibuleStack.appendChild(createRowEl(row,w.number)));
+    const vestibuleLayout=document.createElement('div');vestibuleLayout.className='vestibule-layout';
+    const leftVestibuleDoor=document.createElement('div');leftVestibuleDoor.className='door vestibule-door';leftVestibuleDoor.dataset.door=w.number+'-L-V';
     const vestibule=document.createElement('div');vestibule.className='vestibule';vestibule.textContent='ТАМБУР';
-    vestibuleStack.appendChild(vestibule);
+    const rightVestibuleDoor=document.createElement('div');rightVestibuleDoor.className='door vestibule-door';rightVestibuleDoor.dataset.door=w.number+'-R-V';
+    vestibuleLayout.appendChild(leftVestibuleDoor);
+    vestibuleLayout.appendChild(vestibule);
+    vestibuleLayout.appendChild(rightVestibuleDoor);
+    vestibuleStack.appendChild(vestibuleLayout);
     cabin.appendChild(vestibuleStack);
-    (w.rows||[]).forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
+    (w.rows||[]).filter(row=>row.t!=='ext').forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
     group.appendChild(cabin);
 
     group.appendChild(createDoors(w.number,'R'));
