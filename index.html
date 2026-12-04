@@ -588,6 +588,28 @@ function updateTypeButtons(){document.querySelectorAll('.type-btn').forEach(b=>b
 function saveTrainSettings(){try{localStorage.setItem(LS_TRAIN,JSON.stringify({type:trainType,number:trainNumber}))}catch(e){}}
 function loadTrainSettings(){try{const data=localStorage.getItem(LS_TRAIN);if(data){const s=JSON.parse(data);trainType=s.type||'ЭС1П';trainNumber=s.number||''}}catch(e){}updateTypeButtons();document.getElementById('trainNumber').value=trainNumber}
 
+function getCurrentState(){
+    const state={seats:{},faults:{},wagonFaults:{},doorFaults:{},extTypes:{},trainType:trainType,trainNumber:trainNumber};
+    document.querySelectorAll('.seat.red').forEach(el=>{
+        if(el.dataset.seat)state.seats[el.dataset.seat]='red';
+    });
+    document.querySelectorAll('.fire-extinguisher, .cooler, .toilet-detailed').forEach(el=>{
+        const id=el.dataset.id;
+        if(!id)return;
+        if(el.dataset.fault)state.faults[id]=el.dataset.fault;
+        if(el.classList.contains('fire-extinguisher')&&el.dataset.extType)state.extTypes[id]=el.dataset.extType;
+    });
+    document.querySelectorAll('.wagon-fault-btn').forEach(el=>{
+        if(!el.dataset.wagon||!el.dataset.faultData)return;
+        try{state.wagonFaults[el.dataset.wagon]=JSON.parse(el.dataset.faultData)}catch(e){}
+    });
+    document.querySelectorAll('.door').forEach(el=>{
+        if(!el.dataset.door||!el.dataset.faultData)return;
+        try{state.doorFaults[el.dataset.door]=JSON.parse(el.dataset.faultData)}catch(e){}
+    });
+    return state;
+}
+
 let autosaveTimer=null;
 const autosaveIndicator=document.getElementById('autosaveIndicator');
 function autoSave(){
