@@ -72,7 +72,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 .seat.organizer-slot.red::after{background:linear-gradient(180deg,#5a0f1c,#2a050c)}
 .seat.organizer-slot.red .slot-label{color:#fff}
 .cabin-group{display:flex;align-items:stretch;justify-content:center;gap:4px;flex:0 0 auto}
-.doors-container{display:flex;flex-direction:column;justify-content:flex-start;padding:92px 2px 20px;gap:4px;flex:0 0 auto}
+.doors-container{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 2px;gap:6px;flex:0 0 28px}.vestibule-layout{width:100%;display:flex;align-items:center;justify-content:center;gap:3px;position:relative;z-index:3}.vestibule-layout .door{width:20px;height:58px;flex:0 0 20px}.vestibule{width:auto;min-width:0;flex:1}
 .door{width:24px;height:76px;background:linear-gradient(90deg,#c8c8c8 0%,#f5f5f5 30%,#e8e8e8 70%,#a0a0a0 100%);border:2px solid #444;border-radius:4px;position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -2px 4px rgba(0,0,0,.2),0 4px 8px rgba(0,0,0,.5)}
 .door::after{content:'';position:absolute;top:50%;left:3px;width:4px;height:16px;background:linear-gradient(180deg,#555,#222);border-radius:2px;transform:translateY(-50%);box-shadow:1px 0 2px rgba(0,0,0,.4)}
 .doors-container.right .door::after{left:auto;right:3px}
@@ -811,7 +811,6 @@ function createWagonEl(w){
     section.appendChild(createOrganizer(w.left,w.number));
 
     const group=document.createElement('div');group.className='cabin-group';
-    group.appendChild(createDoors(w.number,'L'));
 
     const cabin=document.createElement('div');cabin.className='main-cabin';
     // Keep the existing extinguishers at opposite ends of the wagon: first at the top, second at the bottom.
@@ -819,14 +818,19 @@ function createWagonEl(w){
     const extinguisherRows=(w.rows||[]).filter(row=>row.t==='ext');
     const otherRows=(w.rows||[]).filter(row=>row.t!=='ext');
     if(extinguisherRows[0])vestibuleStack.appendChild(createRowEl(extinguisherRows[0],w.number));
+    const vestibuleLayout=document.createElement('div');vestibuleLayout.className='vestibule-layout';
+    const leftDoors=createDoors(w.number,'L');
     const vestibule=document.createElement('div');vestibule.className='vestibule';vestibule.textContent='ТАМБУР';
-    vestibuleStack.appendChild(vestibule);
+    const rightDoors=createDoors(w.number,'R');
+    vestibuleLayout.appendChild(leftDoors);
+    vestibuleLayout.appendChild(vestibule);
+    vestibuleLayout.appendChild(rightDoors);
+    vestibuleStack.appendChild(vestibuleLayout);
     cabin.appendChild(vestibuleStack);
     otherRows.forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
     extinguisherRows.slice(1).forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
     group.appendChild(cabin);
 
-    group.appendChild(createDoors(w.number,'R'));
     section.appendChild(group);
 
     section.appendChild(createOrganizer(w.right,w.number));
