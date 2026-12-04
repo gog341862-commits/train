@@ -708,35 +708,38 @@ function createCabEl(which){
     const art=document.createElement('div');art.className='cab-art';art.setAttribute('role','img');art.setAttribute('aria-label','Передняя кабина поезда');
     art.innerHTML=`<svg viewBox="0 0 330 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <linearGradient id="cabRed" x2="0" y2="1"><stop stop-color="#ff514c"/><stop offset=".48" stop-color="#ed171b"/><stop offset="1" stop-color="#b90008"/></linearGradient>
-        <linearGradient id="cabWhite" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e7e8e9"/><stop offset="1" stop-color="#bfc3c7"/></linearGradient>
-        <linearGradient id="cabGlass" x2="0" y2="1"><stop stop-color="#6f879b"/><stop offset=".38" stop-color="#344b5e"/><stop offset="1" stop-color="#182a39"/></linearGradient>
-        <linearGradient id="cabPlate" x2="0" y2="1"><stop stop-color="#d9dadd"/><stop offset="1" stop-color="#aeb2b6"/></linearGradient>
-        <linearGradient id="cabMetal" x2="0" y2="1"><stop stop-color="#f8f8f8"/><stop offset=".5" stop-color="#b9bdc1"/><stop offset="1" stop-color="#f1f1f1"/></linearGradient>
-        <filter id="cabShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+        <linearGradient id="cabRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff514c"/><stop offset=".42" stop-color="#ef2927"/><stop offset="1" stop-color="#c91116"/></linearGradient>
+        <linearGradient id="cabWhite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fafafa"/><stop offset=".48" stop-color="#e7e8e9"/><stop offset="1" stop-color="#c3c6c9"/></linearGradient>
+        <linearGradient id="cabGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#758b9d"/><stop offset=".35" stop-color="#435b6d"/><stop offset="1" stop-color="#263b4b"/></linearGradient>
+        <linearGradient id="cabTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33383c"/><stop offset="1" stop-color="#101418"/></linearGradient>
+        <linearGradient id="cabPlate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5d6d7"/><stop offset="1" stop-color="#a8aaad"/></linearGradient>
+        <filter id="cabShadow" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
       </defs>
-      <ellipse cx="165" cy="292" rx="150" ry="10" fill="#000" opacity=".34" filter="url(#cabShadow)"/>
-      <rect x="142" y="2" width="46" height="12" rx="2" fill="#55595d" stroke="#262a2e" stroke-width="2"/>
-      <path d="M12 105 Q12 24 93 18 Q165 4 237 18 Q318 24 318 105 L318 275 L12 275Z" fill="url(#cabRed)" stroke="#4b4545" stroke-width="4"/>
-      <path d="M15 103 Q17 45 83 32 L247 32 Q313 45 315 103 L315 225 L15 225Z" fill="url(#cabWhite)"/>
-      <path d="M55 48 Q74 29 99 29 L231 29 Q256 29 275 48 L290 67 L40 67Z" fill="#f3f4f4" stroke="#b7bdc1" stroke-width="2"/>
-      <path d="M56 53 L274 53 M72 61 L258 61" stroke="#c3c8cc" stroke-width="3" opacity=".8"/>
-      <path d="M45 86 Q62 70 91 69 L239 69 Q268 70 285 86 L285 190 Q165 213 45 190Z" fill="#202a33" stroke="#333b43" stroke-width="5"/>
-      <path d="M53 91 Q70 77 94 77 L236 77 Q260 77 277 91 L277 183 Q165 202 53 183Z" fill="url(#cabGlass)" stroke="#81909a" stroke-width="2"/>
-      <path d="M65 98 Q160 72 265 98 L270 135 Q165 117 60 136Z" fill="#a9c1d1" opacity=".15"/>
-      <path d="M67 158 Q165 173 263 158" fill="none" stroke="#a9c4d2" stroke-width="8" opacity=".72"/>
-      <path d="M72 96 L122 55 L135 47" fill="none" stroke="#25292d" stroke-width="6" stroke-linecap="round"/>
-      <path d="M72 96 L65 143" fill="none" stroke="#25292d" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="137" cy="45" r="5" fill="#aeb8bf" stroke="#30383e" stroke-width="3"/>
-      <path d="M34 79 L64 57 L68 69 L40 91Z M296 79 L266 57 L262 69 L290 91Z" fill="#fff" opacity=".96"/>
-      <path d="M82 187 L102 185 L102 192 L82 194Z M228 185 L248 187 L248 194 L228 192Z" fill="#c93634"/>
-      <path d="M15 224 L315 224 L315 275 L15 275Z" fill="url(#cabWhite)"/>
-      <rect x="135" y="197" width="60" height="28" rx="2" fill="url(#cabPlate)" stroke="#777b7f" stroke-width="2"/>
-      <path d="M145 211 H185" stroke="#e9e9e9" stroke-width="2" opacity=".7"/>
-      <path d="M15 265 H315" stroke="#9ea2a6" stroke-width="2" opacity=".7"/>
-      <path d="M14 105 Q13 55 54 33" fill="none" stroke="#ff6a62" stroke-width="5" opacity=".5"/>
-      <path d="M316 105 Q317 55 276 33" fill="none" stroke="#ff6a62" stroke-width="5" opacity=".5"/>
-    </svg>`;
+      <ellipse cx="165" cy="292" rx="151" ry="9" fill="#000" opacity=".32" filter="url(#cabShadow)"/>
+      <rect x="143" y="2" width="44" height="12" rx="2" fill="#55595d" stroke="#272b2e" stroke-width="2"/>
+      <path d="M12 278 L12 132 Q12 45 93 24 Q165 4 237 24 Q318 45 318 132 L318 278Z" fill="url(#cabRed)" stroke="#4b4545" stroke-width="3"/>
+      <path d="M30 278 L30 139 Q30 72 94 49 Q165 28 236 49 Q300 72 300 139 L300 278Z" fill="url(#cabWhite)"/>
+      <path d="M83 29 Q165 11 247 29 L247 54 Q165 43 83 54Z" fill="url(#cabTop)" stroke="#4b4d4f" stroke-width="2"/>
+      <path d="M43 102 Q51 69 91 61 Q165 48 239 61 Q279 69 287 102 L276 123 Q165 112 54 123Z" fill="url(#cabWhite)" stroke="#bfc2c4" stroke-width="2"/>
+      <path d="M64 87 Q67 77 78 75 L87 75 L87 111 L64 127Z M266 75 L275 75 Q286 77 289 87 L266 127Z" fill="#f8f8f8" opacity=".95"/>
+      <g fill="none" stroke="#c4c8ca" stroke-width="3" opacity=".9"><path d="M91 72 L91 104 Q91 110 97 110 L102 110 L102 70"/><path d="M111 68 L111 105 Q111 111 117 111 L122 111 L122 67"/><path d="M208 67 L208 111 L219 111 L219 68"/><path d="M231 70 L231 110 L242 110 L242 75"/></g>
+      <path d="M45 134 Q55 111 83 109 L247 109 Q275 111 285 134 L285 221 Q165 246 45 221Z" fill="#161e25" stroke="#343a40" stroke-width="4"/>
+      <path d="M52 139 Q63 119 86 118 L244 118 Q267 119 278 139 L278 214 Q165 236 52 214Z" fill="url(#cabGlass)" stroke="#82909a" stroke-width="2"/>
+      <path d="M62 145 Q165 119 268 145 L273 170 Q165 154 57 170Z" fill="#a8c0d0" opacity=".17"/>
+      <path d="M55 181 Q165 164 275 181 L278 211 Q165 235 52 211Z" fill="#8da8b9" opacity=".2"/>
+      <path d="M57 213 Q165 233 273 213" fill="none" stroke="#a9c1cf" stroke-width="6" opacity=".72"/>
+      <path d="M66 138 L119 91 L128 86" fill="none" stroke="#25292d" stroke-width="6" stroke-linecap="round"/>
+      <path d="M66 138 L62 177" fill="none" stroke="#25292d" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="130" cy="84" r="5" fill="#bbc3c9" stroke="#30383e" stroke-width="3"/>
+      <path d="M28 105 L62 83 L67 94 L37 119Z M302 105 L268 83 L263 94 L293 119Z" fill="#fff" opacity=".98"/>
+      <path d="M75 218 L94 216 L95 223 L75 225Z M235 216 L254 218 L255 225 L235 223Z" fill="#c93634"/>
+      <path d="M30 222 Q165 246 300 222 L300 278 L30 278Z" fill="url(#cabWhite)"/>
+      <path d="M31 222 Q165 246 299 222" fill="none" stroke="#aeb3b7" stroke-width="2"/>
+      <rect x="135" y="233" width="60" height="27" rx="2" fill="url(#cabPlate)" stroke="#777b7f" stroke-width="2"/>
+      <path d="M145 246 H185" stroke="#e8e8e8" stroke-width="2" opacity=".8"/>
+      <path d="M16 130 Q18 64 87 31" fill="none" stroke="#ff716c" stroke-width="3" opacity=".42"/>
+      <path d="M314 130 Q312 64 243 31" fill="none" stroke="#ff716c" stroke-width="3" opacity=".42"/>
+    </svg>`;;
     if(which==='back')art.style.transform='rotate(180deg)';cab.appendChild(art);
     const num=document.createElement('div');num.className='cab-number';num.textContent=trainNumber||'0000';cab.appendChild(num);
     if(which==='back'){const hit=document.createElement('span');hit.className='cab-light game-light cab-game-hit';hit.id='gameLight';hit.title='Мини-игра 🎮';cab.appendChild(hit)}
