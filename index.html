@@ -814,9 +814,11 @@ function createWagonEl(w){
     group.appendChild(createDoors(w.number,'L'));
 
     const cabin=document.createElement('div');cabin.className='main-cabin';
-    // Existing extinguishers are grouped above the vestibule; none are created here.
+    // Keep the existing extinguishers at opposite ends of the wagon: first at the top, second at the bottom.
     const vestibuleStack=document.createElement('div');vestibuleStack.className='vestibule-stack';
-    (w.rows||[]).filter(row=>row.t==='ext').forEach(row=>vestibuleStack.appendChild(createRowEl(row,w.number)));
+    const extinguisherRows=(w.rows||[]).filter(row=>row.t==='ext');
+    const otherRows=(w.rows||[]).filter(row=>row.t!=='ext');
+    if(extinguisherRows[0])vestibuleStack.appendChild(createRowEl(extinguisherRows[0],w.number));
     const vestibuleLayout=document.createElement('div');vestibuleLayout.className='vestibule-layout';
     const leftVestibuleDoor=document.createElement('div');leftVestibuleDoor.className='door vestibule-door';leftVestibuleDoor.dataset.door=w.number+'-L-V';
     const vestibule=document.createElement('div');vestibule.className='vestibule';vestibule.textContent='ТАМБУР';
@@ -826,7 +828,8 @@ function createWagonEl(w){
     vestibuleLayout.appendChild(rightVestibuleDoor);
     vestibuleStack.appendChild(vestibuleLayout);
     cabin.appendChild(vestibuleStack);
-    (w.rows||[]).filter(row=>row.t!=='ext').forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
+    otherRows.forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
+    extinguisherRows.slice(1).forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
     group.appendChild(cabin);
 
     group.appendChild(createDoors(w.number,'R'));
