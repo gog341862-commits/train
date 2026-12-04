@@ -81,7 +81,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 .door.faulty::before{content:'!';position:absolute;top:-12px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;font-weight:900;background:#c62828;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.5);z-index:5}
 .main-cabin{width:210px;min-height:340px;background:linear-gradient(180deg,#7a7d82 0%,#a5a8ad 6%,#d5d7db 10%,#eceef1 45%,#d5d7db 85%,#a5a8ad 94%,#7a7d82 100%);border:2px solid #444;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 0;position:relative;z-index:2;flex:0 0 auto;box-shadow:inset 0 4px 8px rgba(255,255,255,.6),inset 0 -8px 12px rgba(0,0,0,.2),0 10px 20px rgba(0,0,0,.6),0 20px 40px rgba(0,0,0,.3)}
  .vestibule-stack{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:3;flex:0 0 auto;padding:2px 0 6px}
- .vestibule{width:82%;min-height:58px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid #4b5057;border-radius:8px;background:linear-gradient(180deg,#f8f8f8 0%,#c9cdd2 45%,#9da3aa 100%);color:#252a30;font-size:13px;font-weight:900;letter-spacing:1.5px;text-shadow:0 1px 0 #fff;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.2),0 3px 7px rgba(0,0,0,.35)}
+ .vestibule{width:auto;min-width:0;flex:1;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:3px solid #4b5057;border-radius:8px;background:linear-gradient(180deg,#f8f8f8 0%,#c9cdd2 45%,#9da3aa 100%);color:#252a30;font-size:13px;font-weight:900;letter-spacing:1.5px;text-shadow:0 1px 0 #fff;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -3px 6px rgba(0,0,0,.2),0 3px 7px rgba(0,0,0,.35)}.vestibule-organizer{flex-direction:row;gap:4px;padding:3px;background:rgba(40,45,50,.12);border:1px solid #666;box-shadow:none}.vestibule-organizer .organizer-slot{width:36px;height:42px;padding:4px 0 3px;font-size:9px}.vestibule-organizer .organizer-slot::before{width:25px;height:16px;top:3px}.vestibule-organizer .organizer-slot::after{width:29px}.vestibule-organizer .organizer-slot .slot-label{font-size:9px;bottom:2px}
 .section.front .main-cabin{border-top-left-radius:0;border-top-right-radius:0}
 .section.back .main-cabin{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .section.front .main-cabin::before,.section.back .main-cabin::before{display:none}
@@ -808,47 +808,46 @@ function createWagonEl(w){
     if(w.type==='front')section.classList.add('front');
     if(w.type==='back')section.classList.add('back');
 
-    section.appendChild(createOrganizer(w.left,w.number));
-
     const group=document.createElement('div');group.className='cabin-group';
     const cabin=document.createElement('div');cabin.className='main-cabin';
-    const vestibuleStack=document.createElement('div');vestibuleStack.className='vestibule-stack';
     const extinguisherRows=(w.rows||[]).filter(row=>row.t==='ext');
     const otherRows=(w.rows||[]).filter(row=>row.t!=='ext');
 
-    // Reuse the four existing side-door IDs: upper and lower door on each side.
+    // Keep the existing exterior door elements and place newspaper racks inside each vestibule.
     const leftDoors=createDoors(w.number,'L');
     const rightDoors=createDoors(w.number,'R');
-    // Capture both existing doors before moving nodes; the children collection is live.
     const leftDoorTop=leftDoors.children[0],leftDoorBottom=leftDoors.children[1];
     const rightDoorTop=rightDoors.children[0],rightDoorBottom=rightDoors.children[1];
 
-    const upperVestibuleLayout=document.createElement('div');upperVestibuleLayout.className='vestibule-layout';
-    const upperVestibule=document.createElement('div');upperVestibule.className='vestibule';upperVestibule.textContent='ТАМБУР';
-    upperVestibuleLayout.appendChild(leftDoorTop);
-    upperVestibuleLayout.appendChild(upperVestibule);
-    upperVestibuleLayout.appendChild(rightDoorTop);
+    const makeVestibule=(leftLabel,rightLabel,leftDoor,rightDoor)=>{
+        const layout=document.createElement('div');layout.className='vestibule-layout';
+        const doorLeft=document.createElement('div');doorLeft.className='doors-container left';doorLeft.appendChild(leftDoor);
+        const vestibule=document.createElement('div');vestibule.className='vestibule';
+        const title=document.createElement('div');title.textContent='ТАМБУР';vestibule.appendChild(title);
+        const labels=[leftLabel,rightLabel].filter(Boolean);
+        if(labels.length){
+            const racks=createOrganizer(labels,w.number);racks.classList.add('vestibule-organizer');
+            vestibule.appendChild(racks);
+        }
+        const doorRight=document.createElement('div');doorRight.className='doors-container right';doorRight.appendChild(rightDoor);
+        layout.appendChild(doorLeft);layout.appendChild(vestibule);layout.appendChild(doorRight);
+        return layout;
+    };
 
-    const lowerVestibuleLayout=document.createElement('div');lowerVestibuleLayout.className='vestibule-layout';
-    const lowerVestibule=document.createElement('div');lowerVestibule.className='vestibule';lowerVestibule.textContent='ТАМБУР';
-    lowerVestibuleLayout.appendChild(leftDoorBottom);
-    lowerVestibuleLayout.appendChild(lowerVestibule);
-    lowerVestibuleLayout.appendChild(rightDoorBottom);
-
-    if(extinguisherRows[0])vestibuleStack.appendChild(createRowEl(extinguisherRows[0],w.number));
-    vestibuleStack.appendChild(upperVestibuleLayout);
-    cabin.appendChild(vestibuleStack);
+    const upperStack=document.createElement('div');upperStack.className='vestibule-stack';
+    if(extinguisherRows[0])upperStack.appendChild(createRowEl(extinguisherRows[0],w.number));
+    upperStack.appendChild(makeVestibule((w.left||[])[0],(w.right||[])[0],leftDoorTop,rightDoorTop));
+    cabin.appendChild(upperStack);
 
     otherRows.forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
 
-    const lowerVestibuleStack=document.createElement('div');lowerVestibuleStack.className='vestibule-stack';
-    lowerVestibuleStack.appendChild(lowerVestibuleLayout);
-    if(extinguisherRows[1])lowerVestibuleStack.appendChild(createRowEl(extinguisherRows[1],w.number));
-    cabin.appendChild(lowerVestibuleStack);
+    const lowerStack=document.createElement('div');lowerStack.className='vestibule-stack';
+    lowerStack.appendChild(makeVestibule((w.left||[])[1],(w.right||[])[1],leftDoorBottom,rightDoorBottom));
+    if(extinguisherRows[1])lowerStack.appendChild(createRowEl(extinguisherRows[1],w.number));
+    cabin.appendChild(lowerStack);
 
     group.appendChild(cabin);
     section.appendChild(group);
-    section.appendChild(createOrganizer(w.right,w.number));
     return section;
 }
 function buildTrainDOM(){
