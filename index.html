@@ -32,11 +32,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 .bellows::before,.bellows::after{content:'';position:absolute;left:-8px;right:-8px;height:4px;background:linear-gradient(180deg,#5a5a5a,#2a2a2a);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.15)}
 .bellows::before{top:-7px}
 .bellows::after{bottom:-7px}
-.locomotive-cab{width:210px;height:120px;position:relative;display:flex;align-items:center;justify-content:center;border:3px solid #444;z-index:5}
-.locomotive-cab.cab-front{margin:8px auto 0;border-bottom:none;border-radius:85px 85px 0 0;background:linear-gradient(180deg,#d32f2f 0%,#b71c1c 8%,#c62828 50px,#8e1a1a 54px,#eceef1 54px,#d5d7db 75%,#b0b3b8 92%,#909399 100%);padding-top:12px;box-shadow:inset 0 6px 12px rgba(255,255,255,.7),0 12px 24px rgba(0,0,0,.6),0 20px 40px rgba(0,0,0,.35)}
-.locomotive-cab.cab-back{margin:0 auto 8px;border-top:none;border-radius:0 0 85px 85px;background:linear-gradient(0deg,#d32f2f 0%,#b71c1c 8%,#c62828 50px,#8e1a1a 54px,#eceef1 54px,#d5d7db 75%,#b0b3b8 92%,#909399 100%);padding-bottom:12px;box-shadow:inset 0 -6px 12px rgba(255,255,255,.7),0 12px 24px rgba(0,0,0,.6),0 20px 40px rgba(0,0,0,.35)}
-.locomotive-cab.cab-front::after{content:'';position:absolute;bottom:-3px;left:8px;right:8px;height:6px;background:linear-gradient(180deg,#5a5d63,#3a3d42);border-radius:2px;box-shadow:0 -2px 4px rgba(0,0,0,.4)}
-.locomotive-cab.cab-back::after{content:'';position:absolute;top:-3px;left:8px;right:8px;height:6px;background:linear-gradient(180deg,#3a3d42,#5a5d63);border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.locomotive-cab{width:250px;height:175px;position:relative;display:flex;align-items:center;justify-content:center;border:0;background:transparent;z-index:5;overflow:visible}.cab-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}.cab-game-hit{position:absolute;right:4%;top:48%;width:30px;height:30px;opacity:.01;cursor:pointer;z-index:8}
+.locomotive-cab.cab-front{margin:8px auto 0}
+.locomotive-cab.cab-back{margin:0 auto 8px}
+.locomotive-cab.cab-front::after,.locomotive-cab.cab-back::after{content:none}
+
 .cab-windshield{width:148px;height:56px;background:linear-gradient(180deg,#1a252f 0%,#2c3e50 40%,#0d1218 100%);border:3px solid #1a1a1a;position:relative;overflow:hidden;box-shadow:inset 0 3px 6px rgba(255,255,255,.15),inset 0 -6px 12px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.6);z-index:2}
 .cab-front .cab-windshield{border-radius:22px 22px 6px 6px;margin-top:14px}
 .cab-back .cab-windshield{border-radius:6px 6px 22px 22px;margin-bottom:14px}
@@ -287,7 +287,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 
 @media (max-width:600px){
 .main-cabin{width:210px;min-height:330px;padding:10px 0}
-.locomotive-cab{width:180px;height:110px}
+.locomotive-cab{width:220px;height:154px}
 .cab-windshield{width:124px;height:50px}
 .seat.organizer-slot{width:48px;height:56px;font-size:10px}
 .seat.organizer-slot::before{width:34px;height:20px}
@@ -311,7 +311,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 }
 @media (max-width:500px){
 .main-cabin{width:180px;min-height:320px;padding:8px 0}
-.locomotive-cab{width:150px;height:100px}
+.locomotive-cab{width:190px;height:133px}
 .cab-windshield{width:104px;height:44px}
 .seat.organizer-slot{width:42px;height:50px;font-size:9px}
 .seat.organizer-slot::before{width:30px;height:18px}
@@ -343,7 +343,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 }
 @media (max-width:400px){
 .main-cabin{width:155px;min-height:300px;padding:6px 0}
-.locomotive-cab{width:130px;height:90px}
+.locomotive-cab{width:165px;height:116px}
 .cab-windshield{width:88px;height:40px}
 .seat.organizer-slot{width:36px;height:44px;font-size:8px}
 .seat.organizer-slot::before{width:26px;height:15px}
@@ -705,15 +705,9 @@ function createCabEl(which){
     const cab=document.createElement('div');
     cab.className='locomotive-cab cab-'+which;
     if(which==='front'){cab.id='testCab';cab.title='Тест'}
-    const hl=document.createElement('div');hl.className='cab-headlights';
-    if(which==='front'){
-        hl.innerHTML='<span class="cab-light"></span><span class="cab-light"></span>';
-    }else{
-        hl.innerHTML='<span class="cab-light game-light" id="gameLight" title="Мини-игра 🎮"></span><span class="cab-light"></span>';
-    }
-    cab.appendChild(hl);
-    const ws=document.createElement('div');ws.className='cab-windshield';cab.appendChild(ws);
+    const art=document.createElement('img');art.className='cab-art';art.src='cab.svg';art.alt='Кабина поезда';if(which==='back')art.style.transform='rotate(180deg)';cab.appendChild(art);
     const num=document.createElement('div');num.className='cab-number';num.textContent=trainNumber||'0000';cab.appendChild(num);
+    if(which==='back'){const hit=document.createElement('span');hit.className='cab-light game-light cab-game-hit';hit.id='gameLight';hit.title='Мини-игра 🎮';cab.appendChild(hit)}
     return cab;
 }
 function createBellowsEl(){const b=document.createElement('div');b.className='bellows';return b}
