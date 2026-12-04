@@ -741,7 +741,6 @@ function createCabEl(which){
       <path d="M314 130 Q312 64 243 31" fill="none" stroke="#ff716c" stroke-width="3" opacity=".42"/>
     </svg>`;;
     if(which==='back')art.style.transform='rotate(180deg)';cab.appendChild(art);
-    const num=document.createElement('div');num.className='cab-number';num.textContent=trainNumber||'0000';cab.appendChild(num);
     if(which==='back'){const hit=document.createElement('span');hit.className='cab-light game-light cab-game-hit';hit.id='gameLight';hit.title='Мини-игра 🎮';cab.appendChild(hit)}
     return cab;
 }
