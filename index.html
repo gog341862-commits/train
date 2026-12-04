@@ -811,28 +811,40 @@ function createWagonEl(w){
     section.appendChild(createOrganizer(w.left,w.number));
 
     const group=document.createElement('div');group.className='cabin-group';
-
     const cabin=document.createElement('div');cabin.className='main-cabin';
-    // Keep the existing extinguishers at opposite ends of the wagon: first at the top, second at the bottom.
     const vestibuleStack=document.createElement('div');vestibuleStack.className='vestibule-stack';
     const extinguisherRows=(w.rows||[]).filter(row=>row.t==='ext');
     const otherRows=(w.rows||[]).filter(row=>row.t!=='ext');
-    if(extinguisherRows[0])vestibuleStack.appendChild(createRowEl(extinguisherRows[0],w.number));
-    const vestibuleLayout=document.createElement('div');vestibuleLayout.className='vestibule-layout';
+
+    // Reuse the four existing side-door IDs: upper and lower door on each side.
     const leftDoors=createDoors(w.number,'L');
-    const vestibule=document.createElement('div');vestibule.className='vestibule';vestibule.textContent='ТАМБУР';
     const rightDoors=createDoors(w.number,'R');
-    vestibuleLayout.appendChild(leftDoors);
-    vestibuleLayout.appendChild(vestibule);
-    vestibuleLayout.appendChild(rightDoors);
-    vestibuleStack.appendChild(vestibuleLayout);
+
+    const upperVestibuleLayout=document.createElement('div');upperVestibuleLayout.className='vestibule-layout';
+    const upperVestibule=document.createElement('div');upperVestibule.className='vestibule';upperVestibule.textContent='ТАМБУР';
+    upperVestibuleLayout.appendChild(leftDoors.children[0]);
+    upperVestibuleLayout.appendChild(upperVestibule);
+    upperVestibuleLayout.appendChild(rightDoors.children[0]);
+
+    const lowerVestibuleLayout=document.createElement('div');lowerVestibuleLayout.className='vestibule-layout';
+    const lowerVestibule=document.createElement('div');lowerVestibule.className='vestibule';lowerVestibule.textContent='ТАМБУР';
+    lowerVestibuleLayout.appendChild(leftDoors.children[1]);
+    lowerVestibuleLayout.appendChild(lowerVestibule);
+    lowerVestibuleLayout.appendChild(rightDoors.children[1]);
+
+    if(extinguisherRows[0])vestibuleStack.appendChild(createRowEl(extinguisherRows[0],w.number));
+    vestibuleStack.appendChild(upperVestibuleLayout);
     cabin.appendChild(vestibuleStack);
+
     otherRows.forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
-    extinguisherRows.slice(1).forEach(row=>cabin.appendChild(createRowEl(row,w.number)));
+
+    const lowerVestibuleStack=document.createElement('div');lowerVestibuleStack.className='vestibule-stack';
+    lowerVestibuleStack.appendChild(lowerVestibuleLayout);
+    if(extinguisherRows[1])lowerVestibuleStack.appendChild(createRowEl(extinguisherRows[1],w.number));
+    cabin.appendChild(lowerVestibuleStack);
+
     group.appendChild(cabin);
-
     section.appendChild(group);
-
     section.appendChild(createOrganizer(w.right,w.number));
     return section;
 }
