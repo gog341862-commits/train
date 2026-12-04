@@ -32,7 +32,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 .bellows::before,.bellows::after{content:'';position:absolute;left:-8px;right:-8px;height:4px;background:linear-gradient(180deg,#5a5a5a,#2a2a2a);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.15)}
 .bellows::before{top:-7px}
 .bellows::after{bottom:-7px}
-.locomotive-cab{width:250px;height:242px;position:relative;display:flex;align-items:center;justify-content:center;border:0;background:transparent;z-index:5;overflow:visible}.cab-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}.cab-game-hit{position:absolute;right:4%;top:48%;width:30px;height:30px;opacity:.01;cursor:pointer;z-index:8}
+.locomotive-cab{width:250px;height:242px;position:relative;display:flex;align-items:center;justify-content:center;border:0;background:transparent;z-index:5;overflow:visible}.cab-art{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4));transform-origin:center}.cab-game-hit{position:absolute;right:4%;top:48%;width:30px;height:30px;opacity:.01;cursor:pointer;z-index:8}
 .locomotive-cab.cab-front{margin:8px auto 0}
 .locomotive-cab.cab-back{margin:0 auto 8px}
 .locomotive-cab.cab-front::after,.locomotive-cab.cab-back::after{content:none}
@@ -58,8 +58,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
 .locomotive-cab.cab-front:hover{filter:brightness(1.06)}
 .locomotive-cab.cab-front:active{transform:translateY(1px)}
 .cab-number{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;color:#2a2d33;letter-spacing:3px;font-family:'Courier New',monospace;background:linear-gradient(180deg,#fff,#e0e0e0);padding:3px 11px;border-radius:4px;border:1px solid #999;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(0,0,0,.4);z-index:4;text-shadow:0 1px 0 rgba(255,255,255,.9)}
-.cab-front .cab-number{bottom:8px}
-.cab-back .cab-number{top:8px}
+.cab-front .cab-number{bottom:48px}
+.cab-back .cab-number{top:48px}
 .section{display:flex;width:100%;justify-content:center;align-items:stretch;position:relative;margin:4px 0;gap:4px}
 .organizer{display:flex;flex-direction:column;gap:14px;justify-content:center;align-self:center;padding:14px 8px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.2));border:2px solid #444;border-radius:10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.4),inset 0 -2px 4px rgba(255,255,255,.1),0 4px 8px rgba(0,0,0,.4);flex:0 0 auto}
 .seat.organizer-slot{width:56px;height:64px;background:linear-gradient(180deg,#f8f8f8 0%,#d8d8d8 40%,#b0b0b0 100%);border:2px solid #555;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0 5px;font-size:11px;font-weight:900;color:#333;cursor:pointer;position:relative;box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -6px 10px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.5),0 10px 18px rgba(0,0,0,.25);transition:transform .1s;text-shadow:0 1px 0 rgba(255,255,255,.5);letter-spacing:0}
@@ -705,7 +705,39 @@ function createCabEl(which){
     const cab=document.createElement('div');
     cab.className='locomotive-cab cab-'+which;
     if(which==='front'){cab.id='testCab';cab.title='Тест'}
-    const art=document.createElement('img');art.className='cab-art';art.src='cab-reference.png';art.alt='Кабина поезда';if(which==='back')art.style.transform='rotate(180deg)';cab.appendChild(art);
+    const art=document.createElement('div');art.className='cab-art';art.setAttribute('role','img');art.setAttribute('aria-label','Передняя кабина поезда');
+    art.innerHTML=`<svg viewBox="0 0 330 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="cabRed" x2="0" y2="1"><stop stop-color="#ff514c"/><stop offset=".48" stop-color="#ed171b"/><stop offset="1" stop-color="#b90008"/></linearGradient>
+        <linearGradient id="cabWhite" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e7e8e9"/><stop offset="1" stop-color="#bfc3c7"/></linearGradient>
+        <linearGradient id="cabGlass" x2="0" y2="1"><stop stop-color="#6f879b"/><stop offset=".38" stop-color="#344b5e"/><stop offset="1" stop-color="#182a39"/></linearGradient>
+        <linearGradient id="cabPlate" x2="0" y2="1"><stop stop-color="#d9dadd"/><stop offset="1" stop-color="#aeb2b6"/></linearGradient>
+        <linearGradient id="cabMetal" x2="0" y2="1"><stop stop-color="#f8f8f8"/><stop offset=".5" stop-color="#b9bdc1"/><stop offset="1" stop-color="#f1f1f1"/></linearGradient>
+        <filter id="cabShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <ellipse cx="165" cy="292" rx="150" ry="10" fill="#000" opacity=".34" filter="url(#cabShadow)"/>
+      <rect x="142" y="2" width="46" height="12" rx="2" fill="#55595d" stroke="#262a2e" stroke-width="2"/>
+      <path d="M12 105 Q12 24 93 18 Q165 4 237 18 Q318 24 318 105 L318 275 L12 275Z" fill="url(#cabRed)" stroke="#4b4545" stroke-width="4"/>
+      <path d="M15 103 Q17 45 83 32 L247 32 Q313 45 315 103 L315 225 L15 225Z" fill="url(#cabWhite)"/>
+      <path d="M55 48 Q74 29 99 29 L231 29 Q256 29 275 48 L290 67 L40 67Z" fill="#f3f4f4" stroke="#b7bdc1" stroke-width="2"/>
+      <path d="M56 53 L274 53 M72 61 L258 61" stroke="#c3c8cc" stroke-width="3" opacity=".8"/>
+      <path d="M45 86 Q62 70 91 69 L239 69 Q268 70 285 86 L285 190 Q165 213 45 190Z" fill="#202a33" stroke="#333b43" stroke-width="5"/>
+      <path d="M53 91 Q70 77 94 77 L236 77 Q260 77 277 91 L277 183 Q165 202 53 183Z" fill="url(#cabGlass)" stroke="#81909a" stroke-width="2"/>
+      <path d="M65 98 Q160 72 265 98 L270 135 Q165 117 60 136Z" fill="#a9c1d1" opacity=".15"/>
+      <path d="M67 158 Q165 173 263 158" fill="none" stroke="#a9c4d2" stroke-width="8" opacity=".72"/>
+      <path d="M72 96 L122 55 L135 47" fill="none" stroke="#25292d" stroke-width="6" stroke-linecap="round"/>
+      <path d="M72 96 L65 143" fill="none" stroke="#25292d" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="137" cy="45" r="5" fill="#aeb8bf" stroke="#30383e" stroke-width="3"/>
+      <path d="M34 79 L64 57 L68 69 L40 91Z M296 79 L266 57 L262 69 L290 91Z" fill="#fff" opacity=".96"/>
+      <path d="M82 187 L102 185 L102 192 L82 194Z M228 185 L248 187 L248 194 L228 192Z" fill="#c93634"/>
+      <path d="M15 224 L315 224 L315 275 L15 275Z" fill="url(#cabWhite)"/>
+      <rect x="135" y="197" width="60" height="28" rx="2" fill="url(#cabPlate)" stroke="#777b7f" stroke-width="2"/>
+      <path d="M145 211 H185" stroke="#e9e9e9" stroke-width="2" opacity=".7"/>
+      <path d="M15 265 H315" stroke="#9ea2a6" stroke-width="2" opacity=".7"/>
+      <path d="M14 105 Q13 55 54 33" fill="none" stroke="#ff6a62" stroke-width="5" opacity=".5"/>
+      <path d="M316 105 Q317 55 276 33" fill="none" stroke="#ff6a62" stroke-width="5" opacity=".5"/>
+    </svg>`;
+    if(which==='back')art.style.transform='rotate(180deg)';cab.appendChild(art);
     const num=document.createElement('div');num.className='cab-number';num.textContent=trainNumber||'0000';cab.appendChild(num);
     if(which==='back'){const hit=document.createElement('span');hit.className='cab-light game-light cab-game-hit';hit.id='gameLight';hit.title='Мини-игра 🎮';cab.appendChild(hit)}
     return cab;
