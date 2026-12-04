@@ -374,6 +374,43 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
     }
 }
 
+/* Unified placement for fault warning markers */
+.fire-extinguisher{position:relative}
+.fire-extinguisher.faulty::after{
+    content:'!'!important;
+    position:absolute!important;
+    top:-8px!important;
+    right:-8px!important;
+    left:auto!important;
+    bottom:auto!important;
+    transform:none!important;
+    width:21px!important;
+    height:21px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border-radius:50%!important;
+    background:linear-gradient(180deg,#ef5350,#b71c1c)!important;
+    border:2px solid #fff!important;
+    color:#fff!important;
+    font-size:14px!important;
+    font-weight:900!important;
+    line-height:1!important;
+    text-shadow:0 1px 2px rgba(0,0,0,.5)!important;
+    box-shadow:0 2px 5px rgba(0,0,0,.45)!important;
+    z-index:12!important;
+}
+.fire-extinguisher.faulty .ext-body::after{content:none!important;display:none!important}
+.cooler.faulty::after{
+    top:-7px!important;right:-7px!important;width:21px!important;height:21px!important;
+    font-size:14px!important;border-width:2px!important;z-index:12!important;
+}
+.door.faulty::before{
+    top:50%!important;left:auto!important;right:-10px!important;
+    transform:translateY(-50%)!important;width:21px!important;height:21px!important;
+    font-size:14px!important;z-index:12!important;
+}
+
 /* Consistent readable cooler size on desktop and mobile */
 .cooler-wrapper{min-width:72px!important}
 .cooler{width:66px!important;height:62px!important}
