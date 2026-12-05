@@ -544,6 +544,43 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
     .vestibule-organizer .organizer-slot .slot-label{font-size:10px!important}
 }
 
+/* Keep the RZD magazine cover typography horizontal and readable */
+.vestibule-organizer .organizer-slot .rzd-magazine{
+    left:3px!important;
+    right:3px!important;
+    width:auto!important;
+    padding:1px 0!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+}
+.vestibule-organizer .rzd-mag-title{
+    display:block!important;
+    width:100%!important;
+    white-space:nowrap!important;
+    font-size:5px!important;
+    letter-spacing:.15px!important;
+    line-height:1!important;
+    text-align:center!important;
+}
+.vestibule-organizer .rzd-magazine strong{
+    display:block!important;
+    white-space:nowrap!important;
+    font-size:13px!important;
+    line-height:1!important;
+    letter-spacing:0!important;
+}
+.vestibule-organizer .rzd-mag-sub{display:none!important}
+.vestibule-organizer .rzd-mag-line{width:80%!important;margin:1px 0!important}
+@media(max-width:500px){
+    .vestibule-organizer .organizer-slot .rzd-magazine{left:3px!important;right:3px!important}
+    .vestibule-organizer .rzd-magazine strong{font-size:12px!important}
+    .vestibule-organizer .rzd-mag-title{font-size:4.5px!important}
+}
+@media(max-width:400px){
+    .vestibule-organizer .rzd-magazine strong{font-size:11px!important}
+    .vestibule-organizer .rzd-mag-title{font-size:4px!important}
+}
+
 /* Unified placement for fault warning markers */
 .fire-extinguisher{position:relative}
 .fire-extinguisher.faulty::after{
