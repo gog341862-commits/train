@@ -374,6 +374,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
     }
 }
 
+
+/* Refined toilet complex: door, ventilation, service indicators and flush control */
+.toilet-wrapper{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:108px}
+.toilet-detailed{width:104px;height:86px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 7px;overflow:visible;border:3px solid #00838f;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#e9f9fb 48%,#b5e8ed 100%);box-shadow:inset 0 2px 5px rgba(255,255,255,.95),inset 0 -4px 8px rgba(0,70,80,.13),0 5px 10px rgba(0,0,0,.4)}
+.toilet-detailed .td-door{height:100%;width:53%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:3px solid #777;border-radius:13px;background:linear-gradient(100deg,#b9c1c6,#fff 22%,#e4e9ec 78%,#aab2b8);box-shadow:inset 0 2px 4px #fff,0 2px 4px rgba(0,0,0,.25)}
+.toilet-detailed .td-door-sign{font-size:13px;font-weight:900;color:#16485b;margin-top:7px;text-shadow:0 1px #fff}
+.toilet-detailed .td-people{font-size:14px;letter-spacing:1px;color:#24596b;margin-top:3px}
+.toilet-detailed .td-door-handle{position:absolute;right:5px;top:48%;width:4px;height:16px;border-radius:3px;background:linear-gradient(90deg,#555,#ddd,#555);box-shadow:0 1px 2px #555}
+.toilet-detailed .td-vent{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:24px;height:7px;border-top:2px solid #9aa5aa;border-bottom:2px solid #9aa5aa}
+.toilet-detailed .td-panel{width:42%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.toilet-detailed .td-status{height:15px;display:flex;align-items:center;gap:4px;padding:0 4px;border-radius:8px;background:linear-gradient(180deg,#fff,#dceff0);box-shadow:inset 0 1px 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.12)}
+.toilet-detailed .td-status i{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#d7ffd8,#4caf50 65%,#1b5e20);border:1px solid #2e7d32;box-shadow:0 0 3px rgba(76,175,80,.6)}
+.toilet-detailed .td-status b{font-size:7px;line-height:1;color:#24434b;font-weight:900}
+.toilet-detailed .td-flush{height:19px;width:34px;align-self:center;display:flex;align-items:center;justify-content:center;border:1.5px solid #87979b;border-radius:5px;background:linear-gradient(180deg,#fff,#cbdadd);box-shadow:inset 0 1px 2px #fff,0 1px 2px rgba(0,0,0,.25)}
+.toilet-detailed .td-flush span{font-size:14px;font-weight:900;color:#087f91}
+.toilet-detailed .td-mirror,.toilet-detailed .td-faucet,.toilet-detailed .td-sink,.toilet-detailed .td-wc,.toilet-detailed .td-toilet,.toilet-detailed .td-hand{display:none}
+.toilet-detailed.faulty{background:linear-gradient(145deg,#d0d0d0,#777);border-color:#9b2424}
+.toilet-detailed.faulty .td-status i{background:radial-gradient(circle at 30% 25%,#ffcaca,#d32f2f 65%,#8e0000);border-color:#8e0000}
+.toilet-detailed.faulty::after{top:-9px!important;right:-9px!important;left:auto!important;transform:none!important;width:21px;height:21px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#c62828;border:2px solid #fff;color:#fff;font-size:14px;font-weight:900;z-index:8}
+@media(max-width:500px){
+ .toilet-wrapper{min-width:94px}
+ .toilet-detailed{width:90px;height:74px;padding:6px}
+ .toilet-detailed .td-door-sign{font-size:11px}
+ .toilet-detailed .td-people{font-size:12px}
+ .toilet-detailed .td-status{height:13px;gap:3px}
+ .toilet-detailed .td-status b{font-size:6px}
+ .toilet-detailed .td-flush{height:16px;width:30px}
+}
+@media(max-width:400px){
+ .toilet-wrapper{min-width:86px}
+ .toilet-detailed{width:82px;height:68px;padding:5px;gap:4px;border-width:2px}
+ .toilet-detailed .td-door{border-width:2px}
+ .toilet-detailed .td-door-sign{font-size:10px;margin-top:5px}
+ .toilet-detailed .td-people{font-size:11px}
+ .toilet-detailed .td-status{height:12px;padding:0 3px}
+ .toilet-detailed .td-status i{width:6px;height:6px;flex-basis:6px}
+ .toilet-detailed .td-status b{font-size:5.5px}
+ .toilet-detailed .td-flush{height:14px;width:26px}
+}
+
 /* Unified placement for fault warning markers */
 .fire-extinguisher{position:relative}
 .fire-extinguisher.faulty::after{
@@ -864,7 +904,7 @@ function createRowEl(row,wagonNum){
         const t=document.createElement('div');
         t.className='toilet-detailed';
         t.dataset.id=row.id;
-        t.innerHTML='<span class="td-hand"></span><span class="td-mirror"></span><span class="td-faucet"></span><span class="td-sink"></span><span class="td-wc">WC</span><span class="td-toilet"></span>';
+        t.innerHTML='<div class="td-door"><span class="td-door-sign">WC</span><span class="td-people">♟♟</span><span class="td-door-handle"></span><span class="td-vent"></span></div><div class="td-panel"><div class="td-status"><i></i><b>WC</b></div><div class="td-status"><i></i><b>Вода</b></div><div class="td-status"><i></i><b>Слив</b></div><div class="td-flush"><span>↻</span></div></div><span class="td-mirror"></span>';
         w.appendChild(t);
         const lbl=document.createElement('div');lbl.className='fault-label';lbl.id='fault-'+row.id;
         w.appendChild(lbl);
