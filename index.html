@@ -414,40 +414,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
  .toilet-detailed .td-flush{height:15px;width:28px}
 }
 
-
-/* Retractable boarding steps: deploy on door tap, retract on next tap */
-.door{overflow:visible;z-index:1;isolation:isolate}
-.door .door-step{
-    position:absolute;
-    left:50%;
-    bottom:-5px;
-    width:calc(100% + 10px);
-    height:7px;
-    border:1px solid #45494d;
-    border-radius:2px 2px 4px 4px;
-    background:repeating-linear-gradient(90deg,#42474b 0 3px,#aeb4b8 3px 5px);
-    box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.55);
-    opacity:0;
-    transform:translate(-50%,-8px) scaleX(.35);
-    transform-origin:center;
-    transition:transform .28s ease,opacity .18s ease;
-    pointer-events:none;
-    z-index:-1;
-}
-.doors-container.left .door .door-step{left:50%}
-.doors-container.right .door .door-step{left:50%}
-.door.step-deployed .door-step{
-    opacity:1;
-    transform:translate(-50%,7px) scaleX(1.65);
-    height:9px;
-    background:linear-gradient(180deg,#c8cdd0 0%,#747b80 45%,#353a3e 100%);
-    border-color:#303438;
-    box-shadow:0 3px 5px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.65);
-}
-.door.step-deployed{z-index:4}
-.door.step-deployed::after{filter:brightness(1.15)}
-@media(prefers-reduced-motion:reduce){.door .door-step{transition:none}}
-
 /* Unified placement for fault warning markers */
 .fire-extinguisher{position:relative}
 .fire-extinguisher.faulty::after{
@@ -898,10 +864,6 @@ function createDoors(wagonNum,side){
         const door=document.createElement('div');
         door.className='door';
         door.dataset.door=wagonNum+'-'+side+i;
-        const step=document.createElement('span');
-        step.className='door-step';
-        step.setAttribute('aria-hidden','true');
-        door.appendChild(step);
         cont.appendChild(door);
     }
     return cont;
@@ -1061,7 +1023,6 @@ function handleFaultClick(){
 
 let currentDoor=null;
 function handleDoorClick(){
-    this.classList.toggle('step-deployed');
     currentDoor=this;
     doorModalTitle.textContent='Неисправность двери ('+getDoorPosition(this.dataset.door)+')';
     let d={};
