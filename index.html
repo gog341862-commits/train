@@ -489,6 +489,61 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
     .vestibule-organizer .organizer-slot .slot-label{font-size:8px!important}
 }
 
+/* RZD magazine cover inside every vestibule holder */
+.vestibule-organizer .organizer-slot{
+    height:56px!important;
+    padding:0!important;
+}
+.vestibule-organizer .organizer-slot::before{
+    top:4px!important;left:4px!important;right:4px!important;
+    height:37px!important;
+    background:linear-gradient(180deg,#fff,#e6edf0)!important;
+    border-color:#87949a!important;
+}
+.vestibule-organizer .organizer-slot .rzd-magazine{
+    position:absolute;
+    z-index:2;
+    top:7px;
+    left:7px;
+    right:7px;
+    height:30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border:1px solid #8e1018;
+    border-radius:2px;
+    color:#fff;
+    background:linear-gradient(135deg,#a80e19 0%,#e32932 48%,#990b16 100%);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.28);
+    text-shadow:0 1px 1px rgba(0,0,0,.4);
+    line-height:1;
+}
+.vestibule-organizer .rzd-mag-title{font-size:5px;font-weight:900;letter-spacing:1px}
+.vestibule-organizer .rzd-magazine strong{font-size:14px;font-weight:1000;letter-spacing:-.5px}
+.vestibule-organizer .rzd-mag-line{width:72%;height:1px;background:rgba(255,255,255,.8);margin:1px 0}
+.vestibule-organizer .rzd-mag-sub{font-size:4px;font-weight:800;letter-spacing:.35px}
+.vestibule-organizer .organizer-slot .slot-label{
+    bottom:3px!important;
+    font-size:12px!important;
+    line-height:1!important;
+    font-weight:1000!important;
+}
+@media(max-width:500px){
+    .vestibule-organizer .organizer-slot{height:54px!important}
+    .vestibule-organizer .organizer-slot::before{height:35px!important}
+    .vestibule-organizer .organizer-slot .rzd-magazine{top:7px;left:7px;right:7px;height:28px}
+    .vestibule-organizer .rzd-magazine strong{font-size:13px}
+    .vestibule-organizer .organizer-slot .slot-label{font-size:11px!important}
+}
+@media(max-width:400px){
+    .vestibule-organizer .organizer-slot{height:52px!important}
+    .vestibule-organizer .organizer-slot .rzd-magazine{left:6px;right:6px;height:27px}
+    .vestibule-organizer .rzd-magazine strong{font-size:12px}
+    .vestibule-organizer .organizer-slot .slot-label{font-size:10px!important}
+}
+
 /* Unified placement for fault warning markers */
 .fire-extinguisher{position:relative}
 .fire-extinguisher.faulty::after{
@@ -926,6 +981,8 @@ function createOrganizer(labels,wagonNum){
         const seat=document.createElement('div');
         seat.className='seat organizer-slot';
         seat.dataset.seat=wagonNum+'-'+lbl;
+        const cover=document.createElement('div');cover.className='rzd-magazine';cover.innerHTML='<span class="rzd-mag-title">ЖУРНАЛ</span><strong>РЖД</strong><span class="rzd-mag-line"></span><span class="rzd-mag-sub">ПУТЕШЕСТВУЙ</span>';
+        seat.appendChild(cover);
         const sp=document.createElement('span');sp.className='slot-label';sp.textContent=lbl;
         seat.appendChild(sp);
         org.appendChild(seat);
