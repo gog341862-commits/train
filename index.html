@@ -414,6 +414,81 @@ body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:ra
  .toilet-detailed .td-flush{height:15px;width:28px}
 }
 
+/* Redesigned vestibule brochure holders: metal frame and visible leaflet pockets */
+.vestibule-organizer{
+    gap:5px!important;
+    padding:3px 4px!important;
+    align-items:center!important;
+    justify-content:center!important;
+}
+.vestibule-organizer .organizer-slot{
+    width:42px!important;
+    height:50px!important;
+    box-sizing:border-box!important;
+    position:relative!important;
+    overflow:visible!important;
+    padding:0!important;
+    border:2px solid #59636a!important;
+    border-radius:5px 5px 7px 7px!important;
+    background:linear-gradient(100deg,#9ca6ad 0%,#f7fafb 13%,#dce3e7 52%,#aeb8bf 100%)!important;
+    box-shadow:inset 0 1px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(30,40,45,.22),0 3px 5px rgba(0,0,0,.4)!important;
+}
+.vestibule-organizer .organizer-slot::before{
+    content:''!important;
+    position:absolute!important;
+    top:5px!important;
+    left:4px!important;
+    right:4px!important;
+    width:auto!important;
+    height:27px!important;
+    transform:none!important;
+    border:1.5px solid #8a969d!important;
+    border-radius:2px 2px 1px 1px!important;
+    background:linear-gradient(180deg,#fff 0%,#f7fbfd 72%,#d9e3e8 100%)!important;
+    box-shadow:inset 0 1px 3px rgba(255,255,255,.95),0 1px 2px rgba(0,0,0,.28)!important;
+}
+.vestibule-organizer .organizer-slot::after{
+    content:''!important;
+    position:absolute!important;
+    top:3px!important;
+    left:3px!important;
+    width:auto!important;
+    right:3px!important;
+    height:3px!important;
+    transform:none!important;
+    border-radius:2px!important;
+    background:linear-gradient(180deg,#e9f1f5,#73818a)!important;
+    box-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+}
+.vestibule-organizer .organizer-slot .slot-label{
+    position:absolute!important;
+    bottom:3px!important;
+    left:0!important;
+    right:0!important;
+    text-align:center!important;
+    font-size:10px!important;
+    line-height:1!important;
+    font-weight:900!important;
+    color:#26343c!important;
+    text-shadow:0 1px 0 #fff!important;
+}
+.vestibule-organizer .organizer-slot.red{
+    background:linear-gradient(100deg,#8f1b25,#ef6470 18%,#c82f3d 70%,#78131d)!important;
+    border-color:#65131c!important;
+}
+.vestibule-organizer .organizer-slot.red .slot-label{color:#fff!important;text-shadow:0 1px 2px #4b080e!important}
+@media(max-width:500px){
+    .vestibule-organizer{gap:4px!important;padding:2px!important}
+    .vestibule-organizer .organizer-slot{width:40px!important;height:48px!important}
+    .vestibule-organizer .organizer-slot::before{top:5px!important;height:26px!important}
+    .vestibule-organizer .organizer-slot .slot-label{font-size:9px!important}
+}
+@media(max-width:400px){
+    .vestibule-organizer .organizer-slot{width:37px!important;height:45px!important}
+    .vestibule-organizer .organizer-slot::before{height:24px!important}
+    .vestibule-organizer .organizer-slot .slot-label{font-size:8px!important}
+}
+
 /* Unified placement for fault warning markers */
 .fire-extinguisher{position:relative}
 .fire-extinguisher.faulty::after{
